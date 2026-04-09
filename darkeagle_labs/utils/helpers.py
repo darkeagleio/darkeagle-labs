@@ -18,6 +18,13 @@ def normalize_text(text: str) -> str:
     return re.sub(r"\s+", " ", text.strip().lower())
 
 
+def extract_words(text: str) -> list:
+    """Extract individual words from text, normalized and cleaned."""
+    normalized = normalize_text(text)
+    words = re.sub(r"[^\w\s]", " ", normalized).split()
+    return [w for w in words if len(w) > 1]
+
+
 def keyword_present(keyword: str, text: str) -> bool:
     """Check if a keyword appears in text (normalized)."""
     norm = normalize_text(text)
